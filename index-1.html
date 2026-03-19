@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1a1209">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>The TorchPoint — NSPC Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════
+  SCREEN: TITLE
+═══════════════════════════════════════════════════════ -->
+<div id="screen-title" class="screen active">
+  <div class="title-masthead">
+    <div class="masthead">The TorchPoint</div>
+    <div class="masthead-sub">◆ Official Publication ◆ Torchpoint Integrated School ◆</div>
+    <div class="masthead-date" id="header-date">VOLUME I — ISSUE I</div>
+  </div>
+  <div class="title-body">
+    <div class="title-kicker">◆ Special Feature ◆</div>
+    <div class="title-headline">ASPIRING JOURNALIST<br>SEEKS PLACE IN<br>SCHOOL PRESS</div>
+    <div class="title-byline">A Story of Notes, Deadlines, and the Search for Truth</div>
+    <p>Every year, hundreds of students across the country compete for spots in school publications — the first step toward the National Schools Press Conference. This is your story.</p>
+    <p>You will attend press conferences, interview sources, and write articles that will be judged against the best student journalists in the district, division, region, and nation.</p>
+    <p>Your pen is your weapon. The truth is your angle. The byline is your goal.</p>
+    <hr class="title-divider">
+    <div class="name-input-row">
+      <label for="player-name-input">Your Name</label>
+      <input type="text" id="player-name-input" placeholder="Enter your journalist name…" maxlength="30" autocomplete="off">
+    </div>
+    <button class="btn full" onclick="UI.startGame()">Begin Application ›</button>
+    <hr class="title-divider">
+    <p style="font-size:0.68rem;color:var(--light-gray);text-align:center;line-height:1.7;">
+      Competition Levels:<br>
+      Application → DSPC → DIVISION SPC → RSPC → NSPC
+    </p>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+  SCREEN: PRESS CONFERENCE
+═══════════════════════════════════════════════════════ -->
+<div id="screen-presscon" class="screen">
+  <div class="paper-header">
+    <div class="masthead" style="font-size:1.5rem">The TorchPoint</div>
+    <div class="masthead-sub" id="header-date-2">PRESS CONFERENCE</div>
+    <hr class="header-rule">
+  </div>
+  <div class="stage-banner" id="presscon-stage-banner">◆ PRESS CONFERENCE</div>
+
+  <div class="deck-headline" id="presscon-headline">Press Conference</div>
+  <div class="deck-sub" id="presscon-topic"></div>
+
+  <!-- Scene -->
+  <div class="presscon-scene" onclick="UI.advanceDialogue()" style="cursor:pointer;">
+    <div class="presscon-bg"></div>
+    <div class="speaker-portrait" id="portrait">👤</div>
+    <div class="speaker-name" id="speaker-name">SPEAKER</div>
+    <div class="speaker-role" id="speaker-role">Role</div>
+  </div>
+
+  <div class="dialogue-box" onclick="UI.advanceDialogue()" style="cursor:pointer;">
+    <span id="dialogue-text"></span><span class="dialogue-cursor" id="dialogue-cursor"></span>
+    <div class="dialogue-tap-hint">Tap to continue ▸</div>
+  </div>
+
+  <div class="presscon-progress" id="presscon-progress">1 / 1</div>
+  <div id="note-btn-container"></div>
+
+  <!-- Angle Legend -->
+  <div class="section-label-row">ANGLE GUIDE</div>
+  <div class="angle-legend" id="angle-legend-presscon"></div>
+
+  <!-- Stat Pills -->
+  <div class="section-label-row">ACTIVE STATS</div>
+  <div class="stat-pills" id="presscon-stat-pills"></div>
+
+  <!-- Notebook -->
+  <div class="section-label-row">YOUR NOTEBOOK</div>
+  <div class="notebook">
+    <div class="notebook-inner" id="presscon-notebook-inner"></div>
+    <div class="notebook-counter" id="presscon-note-counter">0 / 6 notes</div>
+  </div>
+
+  <div class="col mt14">
+    <button class="btn full" onclick="UI.showQAPhase()">Proceed to Q&A ›</button>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+  SCREEN: Q&A
+═══════════════════════════════════════════════════════ -->
+<div id="screen-qa" class="screen">
+  <div class="paper-header">
+    <div class="masthead" style="font-size:1.5rem">The TorchPoint</div>
+    <div class="masthead-sub">Q&A SESSION</div>
+    <hr class="header-rule">
+  </div>
+  <div class="stage-banner">◆ QUESTION & ANSWER</div>
+
+  <div class="deck-headline" id="qa-headline">Q&A</div>
+  <div class="deck-sub" id="qa-available">You can ask questions</div>
+
+  <div class="qa-counter-row">
+    <span>Questions asked: <strong id="qa-used-count">0</strong> / <strong id="qa-max-count">4</strong></span>
+    <span style="color:var(--light-gray)">Answers auto-noted if space</span>
+  </div>
+
+  <div id="qa-answer-reveal" style="display:none;"></div>
+
+  <div class="section-label-row">CHOOSE A QUESTION</div>
+  <div id="qa-questions-list"></div>
+
+  <!-- Angle Legend -->
+  <div class="angle-legend" id="angle-legend-qa" style="padding:6px 14px;"></div>
+
+  <!-- Stat Pills -->
+  <div class="section-label-row">ACTIVE STATS</div>
+  <div class="stat-pills" id="qa-stat-pills"></div>
+
+  <!-- Notebook -->
+  <div class="section-label-row">YOUR NOTEBOOK</div>
+  <div class="notebook">
+    <div class="notebook-inner" id="qa-notebook-inner"></div>
+    <div class="notebook-counter" id="qa-note-counter">0 / 6 notes</div>
+  </div>
+
+  <div class="col mt14">
+    <button class="btn full" onclick="UI.proceedToWriting()">Proceed to Writing ›</button>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+  SCREEN: WRITING
+═══════════════════════════════════════════════════════ -->
+<div id="screen-writing" class="screen">
+  <div class="paper-header">
+    <div class="masthead" style="font-size:1.5rem">The TorchPoint</div>
+    <div class="masthead-sub">ARTICLE WRITING</div>
+    <hr class="header-rule">
+  </div>
+  <div class="stage-banner">◆ WRITE YOUR ARTICLE</div>
+
+  <div class="deck-sub" style="padding:8px 14px 4px;text-align:left;color:var(--gray);font-size:0.72rem;">
+    Drag notes from your notebook into each article section. Uniform angles score higher.
+  </div>
+
+  <!-- Stat Pills -->
+  <div class="section-label-row">ACTIVE STATS</div>
+  <div class="stat-pills" id="writing-stat-pills"></div>
+
+  <!-- Notes Pool -->
+  <div class="section-label-row">YOUR NOTES (drag to place)</div>
+  <div class="notes-pool" id="writing-notes-pool"></div>
+
+  <!-- Article Layout -->
+  <div class="section-label-row">ARTICLE STRUCTURE</div>
+  <div class="article-layout" id="article-layout"></div>
+
+  <!-- Angle legend reminder -->
+  <div class="angle-legend" id="angle-legend-writing" style="padding:6px 14px;"></div>
+
+  <div class="col mt14" style="display:flex;gap:8px;">
+    <button class="btn outline" style="flex:1" onclick="UI.show('qa')">‹ Back</button>
+    <button class="btn" style="flex:2" onclick="UI.submitArticle()">Submit Article ›</button>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+  SCREEN: RESULTS
+═══════════════════════════════════════════════════════ -->
+<div id="screen-results" class="screen">
+  <div class="paper-header">
+    <div class="masthead" style="font-size:1.5rem">The TorchPoint</div>
+    <div class="masthead-sub">ARTICLE JUDGING</div>
+    <hr class="header-rule">
+  </div>
+  <div class="stage-banner" id="result-stage-label">◆ RESULTS</div>
+
+  <div class="score-big" id="score-number">0</div>
+  <div class="score-label">ARTICLE SCORE</div>
+  <div style="font-family:'Special Elite',monospace;font-size:0.6rem;letter-spacing:2px;color:var(--gray);text-align:center;padding-bottom:8px;" id="score-angle"></div>
+
+  <hr class="rule-double">
+
+  <div class="section-label-row">SECTION BREAKDOWN</div>
+  <div class="col">
+    <div class="score-bars" id="score-bars"></div>
+  </div>
+
+  <hr class="rule-single">
+
+  <div class="section-label-row">COMPETITION RESULTS</div>
+  <div class="col">
+    <table class="results-table">
+      <thead><tr><th>#</th><th>Name / School</th><th style="text-align:right">Score</th></tr></thead>
+      <tbody id="results-tbody"></tbody>
+    </table>
+  </div>
+
+  <div style="text-align:center;padding:12px 14px 4px;">
+    <div class="rank-badge" id="result-badge">RESULT</div>
+  </div>
+
+  <div class="col mt8" style="display:flex;gap:8px;">
+    <button class="btn full" id="result-next-btn" onclick="UI.handleAdvance()">Next ›</button>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+  SCREEN: TRAINING BRIEFING
+═══════════════════════════════════════════════════════ -->
+<div id="screen-training" class="screen">
+  <div class="paper-header">
+    <div class="masthead" style="font-size:1.5rem">The TorchPoint</div>
+    <div class="masthead-sub">TRAINING SESSION</div>
+    <hr class="header-rule">
+  </div>
+  <div class="stage-banner">◆ PREPARE FOR THE NEXT LEVEL</div>
+
+  <div class="deck-headline">Training for <span id="training-stage-name">DSPC</span></div>
+  <div class="deck-sub" id="training-earned-stat" style="color:var(--gold);"></div>
+
+  <div class="col mt14">
+    <div class="advisor-card">
+      <div class="advisor-portrait">🧑‍🏫</div>
+      <div class="advisor-name">Coach Mendoza — Publication Adviser</div>
+      <p style="font-size:0.75rem;line-height:1.6;color:var(--gray);margin-bottom:10px;">Based on your last article, here is what you should focus on. Tap advice to apply it and boost your hidden stats.</p>
+      <div id="training-advice-list"></div>
+    </div>
+  </div>
+
+  <hr class="rule-single">
+  <div class="section-label-row">HOW TRAINING WORKS</div>
+  <div class="col" style="font-size:0.75rem;line-height:1.7;color:var(--gray);margin-bottom:14px;">
+    In training, you attend a new presscon and write an article. Your notes from the first round are available for a second round — but you cannot re-read the presscon. Apply your adviser's tips to earn stat boosts!
+  </div>
+
+  <div class="col" style="display:flex;gap:8px;">
+    <button class="btn outline" style="flex:1" id="training-skip-btn">Skip Training</button>
+    <button class="btn" style="flex:2" id="training-start-btn">Start Training ›</button>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+  SCREEN: GAME OVER
+═══════════════════════════════════════════════════════ -->
+<div id="screen-gameover" class="screen">
+  <div class="paper-header">
+    <div class="masthead" style="font-size:1.5rem">The TorchPoint</div>
+    <div class="masthead-sub">SPECIAL REPORT</div>
+    <hr class="header-rule">
+  </div>
+  <div class="stage-banner" style="background:var(--red)">◆ ELIMINATION NOTICE</div>
+
+  <div class="deck-headline">Journalist Fails to Advance at <span id="gameover-stage">Competition</span></div>
+  <div class="deck-sub">Better luck next time — every great reporter has a story of failure.</div>
+
+  <div class="stamp-wrap">
+    <div class="gameover-stamp">DID NOT<br>QUALIFY</div>
+  </div>
+
+  <div class="col" style="font-size:0.8rem;line-height:1.7;text-align:center;margin-bottom:14px;color:var(--gray);">
+    Final score: <strong id="gameover-score">0</strong><br>
+    Every failure is a draft. Every draft gets better.
+  </div>
+
+  <div class="col">
+    <button class="btn full red" onclick="UI.restartGame()">Start Over with New Data ›</button>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+  SCREEN: VICTORY
+═══════════════════════════════════════════════════════ -->
+<div id="screen-victory" class="screen">
+  <div class="paper-header">
+    <div class="masthead" style="font-size:1.5rem">The TorchPoint</div>
+    <div class="masthead-sub">BREAKING NEWS</div>
+    <hr class="header-rule">
+  </div>
+  <div class="stage-banner" style="background:var(--green)">◆ NATIONAL CHAMPION</div>
+
+  <div class="deck-headline">Local Journalist Wins National Schools Press Conference</div>
+  <div class="deck-sub">A remarkable journey from school publication hopeful to national champion</div>
+
+  <div class="stamp-wrap">
+    <div class="victory-stamp">NSPC<br>CHAMPION</div>
+  </div>
+
+  <div class="col" style="font-size:0.8rem;line-height:1.8;text-align:center;margin-bottom:14px;color:var(--gray);">
+    You have conquered every level:<br>
+    Application → DSPC → Division → RSPC → <strong style="color:var(--ink)">NSPC ✓</strong><br><br>
+    <span id="victory-stat" style="color:var(--gold);"></span>
+  </div>
+
+  <div class="col">
+    <button class="btn full gold" onclick="UI.restartGame()">Play Again ›</button>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+  ACTIVE STAT MODAL
+═══════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="stat-modal" onclick="if(event.target===this)UI.closeModal()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span id="modal-stat-title">USE STAT</span>
+      <span class="modal-close" onclick="UI.closeModal()">✕</span>
+    </div>
+    <div class="modal-body" id="modal-stat-body"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<script src="data.js"></script>
+<script src="game.js"></script>
+<script src="ui.js"></script>
+<script>
+  // ── Bootstrap ──────────────────────────────────────
+  document.addEventListener('DOMContentLoaded', () => {
+    UI.showTitle();
+
+    // Build angle legends in all screens
+    const { ANGLES } = window.GAME_DATA;
+    ['angle-legend-presscon', 'angle-legend-qa', 'angle-legend-writing'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      Object.values(ANGLES).forEach(a => {
+        el.innerHTML += `
+          <div class="angle-legend-item">
+            <div class="angle-dot" style="background:${a.color}"></div>
+            ${a.label} (${a.points}pt)
+          </div>`;
+      });
+    });
+
+    // Enter key on name input
+    document.getElementById('player-name-input')?.addEventListener('keydown', e => {
+      if (e.key === 'Enter') UI.startGame();
+    });
+  });
+</script>
+</body>
+</html>
